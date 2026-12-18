@@ -1,1 +1,1276 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>सफ़र · SAFAR Rail</title></head><body style="background:#06070b;color:#eef1f8;font-family:system-ui;padding:2rem"><h1>सफ़र · SAFAR Rail</h1><p>Publishing, refresh in a minute.</p></body></html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06070b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Safar - Indian Railways train search, timings, coach formation. Live free data.">
+<title>सफ़र · SAFAR Rail</title>
+<style>
+:root{
+--bg:#06070b;--s1:#0c0e16;--s2:#12151f;--s3:#171b27;
+--line:rgba(255,255,255,.085);--line2:rgba(255,255,255,.16);
+--txt:#eef1f8;--dim:#949cb0;--dim2:#5e6579;
+--a1:#ff7a2f;--a2:#ff2e63;--cy:#3ad4ff;--gr:#2ee6a8;--yl:#ffc53d;
+--r:20px;--r2:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{
+margin:0;padding:0;color:var(--txt);font-size:16px;line-height:1.45;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",Ubuntu,Cantarell,sans-serif;
+background:
+radial-gradient(115% 55% at 50% -8%,#20112f 0%,rgba(32,17,47,0) 62%),
+radial-gradient(75% 38% at 96% 6%,#0a2a3d 0%,rgba(10,42,61,0) 60%),
+var(--bg);
+min-height:100vh;min-height:100dvh;
+-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;font-weight:750;letter-spacing:-.02em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit;background:none;border:0;outline:none;min-width:0}
+::selection{background:rgba(255,122,47,.35)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ---------- shell ---------- */
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 16px 108px}
+header.top{
+position:fixed;top:0;left:0;right:0;z-index:40;
+display:flex;align-items:center;gap:10px;
+padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+background:transparent;border-bottom:1px solid transparent;
+transition:background .25s ease,backdrop-filter .25s ease,border-color .25s ease;
+}
+header.top.solid{
+background:rgba(6,7,11,.93);
+backdrop-filter:blur(20px) saturate(1.1);-webkit-backdrop-filter:blur(20px) saturate(1.1);
+border-bottom-color:rgba(255,255,255,.06);
+}
+.brand{display:flex;align-items:baseline;gap:8px;line-height:1}
+.brand b{
+font-size:23px;font-weight:800;letter-spacing:-.045em;
+background:linear-gradient(96deg,#fff 10%,#ffd9c2 45%,var(--a1) 100%);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand span{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--dim2);text-transform:uppercase}
+.clock{
+margin-left:auto;display:flex;align-items:center;gap:7px;
+font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;
+padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gr);box-shadow:0 0 0 0 rgba(46,230,168,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,230,168,.55)}70%{box-shadow:0 0 0 7px rgba(46,230,168,0)}100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
+
+/* ---------- hero ---------- */
+.hero{
+position:relative;margin:0 -16px;padding:0 16px 20px;
+border-radius:0 0 32px 32px;overflow:hidden;
+background:linear-gradient(165deg,#2a1440 0%,#0d1c28 55%,#06070b 100%);
+}
+.heroMedia{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.heroImg{width:100%;height:100%;object-fit:cover;object-position:44% 58%;opacity:.94;transform:scale(1.03)}
+.heroMedia:after{content:"";position:absolute;inset:0;background:
+linear-gradient(180deg,rgba(6,7,11,.74) 0%,rgba(6,7,11,.22) 24%,rgba(6,7,11,.66) 58%,#06070b 96%),
+linear-gradient(100deg,rgba(6,7,11,.8) 0%,rgba(6,7,11,.1) 58%,rgba(6,7,11,.5) 100%)}
+.hero.noimg .heroMedia{background:
+radial-gradient(90% 70% at 20% 0%,rgba(255,122,47,.3),rgba(255,122,47,0) 60%),
+linear-gradient(165deg,#2a1440,#0d1c28 55%,#06070b)}
+.heroTop{position:relative;z-index:2;padding:calc(76px + env(safe-area-inset-top)) 2px 18px}
+.kicker{font-size:10.5px;font-weight:800;letter-spacing:.2em;color:#ffbe93;text-transform:uppercase}
+.heroTop h1{font-size:31px;margin:9px 0 0;letter-spacing:-.045em;text-shadow:0 2px 24px rgba(0,0,0,.65)}
+.heroTop .sub{margin-top:8px;font-size:12.5px;color:#cfd8e8;opacity:.9;letter-spacing:-.01em}
+.searchCard{
+position:relative;z-index:3;
+background:rgba(9,11,17,.8);border:1px solid rgba(255,255,255,.14);
+border-radius:24px;padding:14px 14px 12px;
+backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);
+box-shadow:0 28px 64px -28px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08)
+}
+.credit{position:relative;z-index:2;margin:10px 2px 0;font-size:9px;color:rgba(255,255,255,.34);text-align:right}
+.credit a{color:inherit;text-decoration:none}
+.hl{background:rgba(255,122,47,.16)!important;box-shadow:inset 3px 0 0 var(--a1)}
+.hl .n{color:#fff}
+
+.field{
+position:relative;display:flex;align-items:center;gap:12px;
+background:rgba(6,7,11,.55);border:1px solid var(--line2);border-radius:16px;
+padding:11px 14px;transition:border-color .18s,box-shadow .18s,background .18s
+}
+.field.on{border-color:rgba(255,122,47,.65);box-shadow:0 0 0 4px rgba(255,122,47,.12);background:rgba(6,7,11,.8)}
+.field .pin{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#0a0b10;background:linear-gradient(140deg,var(--cy),#5b8cff)}
+.field.to .pin{background:linear-gradient(140deg,var(--a1),var(--a2))}
+.field .lab{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--dim2);text-transform:uppercase}
+.field .box{flex:1;min-width:0}
+.field input{width:100%;font-size:17px;font-weight:700;letter-spacing:-.01em;padding:1px 0}
+.field input::placeholder{color:var(--dim2);font-weight:600}
+.field .code{
+font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--cy);
+border:1px solid rgba(58,212,255,.3);background:rgba(58,212,255,.09);
+padding:4px 7px;border-radius:8px;white-space:nowrap
+}
+.swap{
+align-self:center;margin:-8px auto;position:relative;z-index:5;
+width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+background:linear-gradient(150deg,#1b2030,#0e1119);border:1px solid var(--line2);
+box-shadow:0 8px 22px -8px rgba(0,0,0,.9);font-size:16px;color:var(--dim);transition:transform .35s,color .2s
+}
+.swap:active{transform:rotate(180deg) scale(.94);color:var(--a1)}
+.row{display:flex;gap:10px;align-items:stretch}
+.grow{flex:1}
+.datefield{
+display:flex;align-items:center;gap:9px;background:rgba(6,7,11,.55);
+border:1px solid var(--line2);border-radius:16px;padding:11px 13px;font-size:13.5px;color:var(--dim)
+}
+.datefield input[type=date]{color:var(--txt);font-size:13.5px;font-weight:700;width:100%;background:none}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.75)}
+.go{
+margin-top:12px;width:100%;height:54px;border-radius:16px;font-size:16.5px;font-weight:800;letter-spacing:-.01em;
+color:#12060a;background:linear-gradient(100deg,#ffb066,var(--a1) 42%,var(--a2));
+box-shadow:0 16px 34px -16px rgba(255,46,99,.75);transition:transform .12s,filter .2s
+}
+.go:active{transform:scale(.985);filter:brightness(.95)}
+.go[disabled]{opacity:.5;box-shadow:none}
+.hint{position:relative;margin-top:10px;font-size:11.5px;color:var(--dim2);text-align:center}
+.wm{position:fixed;left:50%;top:50%;width:min(74vw,306px);height:min(74vw,306px);
+  transform:translate(-50%,-50%);color:#fff;opacity:.105;z-index:0;pointer-events:none;
+  animation:wmspin 72s linear infinite;will-change:transform;transition:opacity .55s ease}
+.wm.off{opacity:0}
+.wm svg{width:100%;height:100%;display:block}
+.wm .ring{fill:none;stroke:currentColor;stroke-width:1.1}
+.wm .ring2{fill:none;stroke:currentColor;stroke-width:.7;opacity:.6}
+.wm text{fill:currentColor;font:800 12.5px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.22em}
+.wm .mid{font:800 16px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.3em}
+.wm .sub{font:800 6.6px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.34em;opacity:.9}
+@keyframes wmspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.wm{animation:none}}
+</style>
+<style>
+/* ---------- autocomplete ---------- */
+.ac{
+position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:60;
+background:#10131d;border:1px solid var(--line2);border-radius:16px;overflow:hidden;
+box-shadow:0 28px 60px -20px rgba(0,0,0,.95);display:none;max-height:48vh;overflow-y:auto
+}
+.ac.show{display:block;animation:pop .14s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ac button{
+display:flex;width:100%;align-items:center;gap:11px;padding:12px 14px;text-align:left;
+border-bottom:1px solid rgba(255,255,255,.05)
+}
+.ac button:last-child{border-bottom:0}
+.ac button:active{background:rgba(255,255,255,.05)}
+.ac .c{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--cy);min-width:52px}
+.ac .n{font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac .s{margin-left:auto;font-size:10.5px;color:var(--dim2);white-space:nowrap}
+.ac .empty{padding:16px;font-size:13px;color:var(--dim2)}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 2px;scrollbar-width:none;-ms-overflow-style:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+padding:9px 13px;border-radius:999px;border:1px solid var(--line);
+background:rgba(255,255,255,.035);font-size:12.5px;font-weight:700;color:var(--dim);
+white-space:nowrap;transition:all .16s
+}
+.chip b{color:var(--txt);font-weight:800}
+.chip.on{background:linear-gradient(120deg,rgba(255,122,47,.22),rgba(255,46,99,.14));border-color:rgba(255,122,47,.5);color:#ffd7bf}
+.chip:active{transform:scale(.97)}
+.sec{margin:22px 0 10px;display:flex;align-items:center;gap:9px}
+.sec h2{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2)}
+.sec .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+/* ---------- result cards ---------- */
+.card{
+position:relative;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));
+border:1px solid var(--line);border-radius:var(--r);padding:15px 15px 13px 17px;margin-bottom:11px;
+transition:transform .12s,border-color .2s,background .2s;overflow:hidden
+}
+.card:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:rgba(255,255,255,.13)}
+.card.acc-raj:before{background:linear-gradient(180deg,#ffd27a,#ff9a4d)}
+.card.acc-vb:before{background:linear-gradient(180deg,#a9f0ff,#3ad4ff)}
+.card.acc-ab:before{background:linear-gradient(180deg,#a8f0d0,#4fd6a0)}
+.card:active{transform:scale(.994);border-color:var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03))}
+.card .hd{display:flex;align-items:center;gap:8px;min-width:0}
+.tph{position:relative;flex:0 0 auto;width:38px;height:38px;border-radius:11px;overflow:hidden;
+background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);display:block}
+.tph img{width:100%;height:100%;object-fit:cover;display:block}
+.tph .tmk{position:absolute;inset:0;display:none;place-items:center;color:#a9b4cb}
+.tph .tmk svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tph.noimg .tmk{display:grid}
+.tph.big{width:56px;height:56px;border-radius:15px}
+.tmark{flex:0 0 auto;width:29px;height:29px;border-radius:10px;display:grid;place-items:center;
+border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#a9b4cb}
+.tmark svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tmark.raj{color:#ffc76a;background:rgba(255,154,77,.13);border-color:rgba(255,154,77,.32)}
+.tmark.vb{color:#7fe4ff;background:rgba(58,212,255,.1);border-color:rgba(58,212,255,.3)}
+.tmark.ab{color:#6fe3b4;background:rgba(46,230,168,.1);border-color:rgba(46,230,168,.28)}
+.tmark.me{color:#a9b4cb;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.tno{
+font-size:12.5px;font-weight:800;letter-spacing:.03em;color:var(--yl);
+background:rgba(255,197,61,.1);border:1px solid rgba(255,197,61,.26);
+padding:3px 8px;border-radius:8px;font-variant-numeric:tabular-nums;flex:0 0 auto
+}
+.tname{font-size:14px;font-weight:750;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.badge{
+margin-left:auto;flex:0 0 auto;font-size:8.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+padding:4px 7px;border-radius:7px;color:var(--dim);border:1px solid var(--line);background:rgba(255,255,255,.03);
+max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+.badge.raj{color:#ffd7bf;border-color:rgba(255,122,47,.35);background:rgba(255,122,47,.1)}
+.badge.vb{color:#c9f7ff;border-color:rgba(58,212,255,.35);background:rgba(58,212,255,.1)}
+.badge.ab{color:#d8ffe9;border-color:rgba(46,230,168,.3);background:rgba(46,230,168,.1)}
+.journey{display:flex;align-items:center;gap:12px;margin:15px 0 11px}
+.stn{flex:0 0 auto;min-width:62px}
+.stn .t{font-size:26px;font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.stn .c{font-size:10px;font-weight:800;letter-spacing:.11em;color:var(--dim2);margin-top:7px}
+.stn.right{text-align:right}
+.rail{flex:1;position:relative;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.09))}
+.rail:before,.rail:after{content:"";position:absolute;top:50%;width:5px;height:5px;border-radius:50%;background:#0c0e16;border:1.5px solid rgba(255,255,255,.3);transform:translateY(-50%)}
+.rail:before{left:-2px}.rail:after{right:-2px}
+.rail .dur{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0f1219;border:1px solid var(--line2);padding:3px 9px;border-radius:999px;font-size:10px;font-weight:700;color:#c3cbdb;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:var(--dim2)}
+.meta b{color:var(--dim);font-weight:800;font-variant-numeric:tabular-nums}
+.meta .sep{opacity:.4}
+.lhb{font-size:9px;font-weight:800;letter-spacing:.09em;color:#b9c6dd;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);padding:2px 5px;border-radius:5px}
+.route{margin-top:6px;font-size:11px;color:var(--dim2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.06)}
+.days{display:flex;gap:4px}
+.day{
+width:23px;height:23px;border-radius:8px;display:grid;place-items:center;font-size:9.5px;font-weight:800;
+color:var(--dim2);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)
+}
+.day.on{color:#0b0d13;background:linear-gradient(140deg,#9fe8ff,var(--cy));border-color:transparent}
+.day.today{box-shadow:0 0 0 1.5px rgba(255,122,47,.85)}
+.cls{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-start}
+.foot .cls{justify-content:flex-end}
+.cl{font-size:9.5px;font-weight:800;letter-spacing:.05em;padding:3px 6px;border-radius:6px;color:#cfd6e6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07)}
+.notday{color:#ffb0b0;font-size:10px;font-weight:700;border:1px solid rgba(255,110,110,.35);background:rgba(255,90,90,.09);padding:3px 7px;border-radius:7px}
+@media(min-width:520px){.tm{font-size:24px}}
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(2,3,6,.72);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{
+position:fixed;left:0;right:0;bottom:0;z-index:80;
+max-height:92vh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+background:linear-gradient(180deg,#151926,#0a0c12 40%);
+border:1px solid var(--line2);border-bottom:0;border-radius:26px 26px 0 0;
+transform:translateY(102%);transition:transform .34s cubic-bezier(.22,1,.36,1);
+padding:8px 18px calc(28px + env(safe-area-inset-bottom));
+box-shadow:0 -30px 80px -20px rgba(0,0,0,.95)
+}
+.sheet.on{transform:none}
+.grab{width:44px;height:4px;border-radius:99px;background:rgba(255,255,255,.2);margin:6px auto 14px}
+.sheet h3{font-size:21px;letter-spacing:-.03em}
+.sheet .sub{font-size:12.5px;color:var(--dim);margin-top:4px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.kv div{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kv .k{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--dim2);text-transform:uppercase}
+.kv .v{font-size:16px;font-weight:800;margin-top:3px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.coaches{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:12px 0 6px;scrollbar-width:none}
+.coaches::-webkit-scrollbar{display:none}
+.coach{
+flex:0 0 auto;min-width:34px;height:40px;border-radius:9px;display:grid;place-items:center;
+font-size:9.5px;font-weight:800;color:#0a0b10;letter-spacing:.02em;
+border-bottom:3px solid rgba(0,0,0,.35)
+}
+.c-1A{background:linear-gradient(160deg,#ffd27a,#ffb020)}
+.c-2A{background:linear-gradient(160deg,#b8e0ff,#7cc4ff)}
+.c-3A{background:linear-gradient(160deg,#c9b8ff,#a78bfa)}
+.c-3E{background:linear-gradient(160deg,#c9b8ff,#8f7cf0)}
+.c-SL{background:linear-gradient(160deg,#a8f0d0,#4fd6a0)}
+.c-2S{background:linear-gradient(160deg,#e6e9f2,#b9c0d4)}
+.c-CC{background:linear-gradient(160deg,#a9f0ff,#3ad4ff)}
+.c-EC{background:linear-gradient(160deg,#ffe6a8,#ffc53d)}
+.c-PC{background:linear-gradient(160deg,#ffc9a8,#ff9a4d)}
+.c-En{background:linear-gradient(160deg,#8b93a8,#5a6274);color:#0d1018}
+.c-GN,.c-VP,.c-LPR,.c-BE{background:linear-gradient(160deg,#4b5368,#303748);color:#e2e8f5}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:10.5px;color:var(--dim2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.btn{
+display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:14px;
+border-radius:14px;font-size:14.5px;font-weight:800;border:1px solid var(--line2);
+background:rgba(255,255,255,.05);color:var(--txt)
+}
+.btn:active{background:rgba(255,255,255,.09)}
+.btn.acc{background:linear-gradient(100deg,#ffb066,var(--a1) 45%,var(--a2));color:#12060a;border:0}
+.src{margin-top:14px;font-size:11px;color:var(--dim2);line-height:1.6}
+</style>
+<style>
+/* ---------- bottom nav ---------- */
+nav{
+position:fixed;left:0;right:0;bottom:0;z-index:50;
+padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+background:linear-gradient(180deg,rgba(6,7,11,.4),rgba(6,7,11,.94) 40%);
+backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+border-top:1px solid rgba(255,255,255,.06)
+}
+.navin{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.navin button{
+display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 6px;border-radius:14px;
+font-size:10.5px;font-weight:700;color:var(--dim2);letter-spacing:.02em;transition:color .18s,background .18s
+}
+.navin button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.navin button.on{color:var(--txt);background:rgba(255,255,255,.06)}
+.navin button.on svg{stroke:var(--a1)}
+
+/* ---------- views ---------- */
+#results{scroll-margin-top:76px}
+#results .sec.sticky{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:25;
+background:rgba(6,7,11,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+padding:9px 0 7px;margin-top:8px}
+.view{display:none;animation:fade .22s ease-out}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.head{margin:6px 0 14px}
+.head h2{font-size:22px;letter-spacing:-.035em}
+.head p{margin:5px 0 0;font-size:13px;color:var(--dim)}
+
+/* ---------- empty / skeleton / toast ---------- */
+.empty{
+margin-top:14px;padding:26px 18px;text-align:center;border-radius:var(--r);
+border:1px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.02)
+}
+.empty .ic{font-size:26px;margin-bottom:8px;opacity:.9}
+.empty b{display:block;font-size:15px;margin-bottom:5px}
+.empty span{font-size:12.5px;color:var(--dim)}
+.sk{height:112px;border-radius:var(--r);margin-bottom:10px;position:relative;overflow:hidden;background:rgba(255,255,255,.04)}
+.sk:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);transform:translateX(-100%);animation:sh 1.4s infinite}
+@keyframes sh{to{transform:translateX(100%)}}
+.toast{
+position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:90;
+background:#1b2030;border:1px solid var(--line2);color:var(--txt);
+padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;
+opacity:0;pointer-events:none;transition:all .25s;max-width:88vw;text-align:center;
+box-shadow:0 20px 50px -18px rgba(0,0,0,.9)
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- locked feature cards ---------- */
+.lock{display:flex;gap:12px;padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.028);margin-bottom:9px}
+.lock .li{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:15px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.lock b{font-size:13.5px;display:block;margin-bottom:2px}
+.lock span{font-size:11.5px;color:var(--dim2);line-height:1.5}
+.note{margin-top:16px;padding:13px 14px;border-radius:14px;background:rgba(58,212,255,.06);border:1px solid rgba(58,212,255,.18);font-size:11.5px;color:#b9d9e6;line-height:1.6}
+.note b{color:#e3f6ff}
+.prof{margin:16px 0 0;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.prof .pi{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);flex:0 0 auto}
+.prof .pt{flex:1;min-width:0}
+.prof .pt b{display:block;font-size:12.5px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof .pt span{font-size:10.5px;color:var(--dim2);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof button{font-size:11px;font-weight:800;padding:8px 10px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.05);white-space:nowrap;flex:0 0 auto}
+.prof button.acc{background:linear-gradient(120deg,#ffb066,var(--a1));color:#12060a;border:0}
+.credit2{margin:12px 2px 0;font-size:8.5px;line-height:1.5;color:rgba(255,255,255,.3)}
+.opens{margin:14px 2px 0;font-size:10.5px;color:var(--dim2);display:flex;align-items:center;gap:7px}
+.opens i{width:5px;height:5px;border-radius:50%;background:#4a5163;display:block;flex:0 0 auto}
+.srcline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
+.srcline:last-child{border-bottom:0}
+.srcline span{color:var(--dim2)}
+.srcline b{font-weight:700;color:var(--dim)}
+@media(min-width:520px){
+.hero h1{font-size:29px}
+.tm{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true">
+  <svg viewBox="0 0 200 200">
+    <defs>
+      <linearGradient id="wmg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffb066"></stop>
+        <stop offset=".52" stop-color="#ff5b7f"></stop>
+        <stop offset="1" stop-color="#7b5cff"></stop>
+      </linearGradient>
+      <path id="wmp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path>
+    </defs>
+    <circle cx="100" cy="100" r="95" fill="none" stroke="url(#wmg)" stroke-width="2.2"></circle>
+    <circle cx="100" cy="100" r="88.5" fill="none" stroke="url(#wmg)" stroke-width=".8" stroke-dasharray="2 5.5" opacity=".8"></circle>
+    <text><textPath href="#wmp" startOffset="0">सफ़र · AMAN · सफ़र · AMAN · सफ़र · AMAN · </textPath></text>
+    <circle cx="100" cy="100" r="53" fill="none" stroke="url(#wmg)" stroke-width="1.1" opacity=".9"></circle>
+    <g transform="translate(100,84)" fill="none" stroke="url(#wmg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-18" y="-12" width="36" height="23" rx="5"></rect>
+      <path d="M-18,2 h36"></path>
+      <circle cx="-9.5" cy="12.5" r="3.2"></circle>
+      <circle cx="9.5" cy="12.5" r="3.2"></circle>
+      <path d="M-7,-18 h14"></path>
+    </g>
+    <text class="mid" x="100" y="127" text-anchor="middle" fill="url(#wmg)">AMAN</text>
+    <text class="sub" x="100" y="141" text-anchor="middle" fill="url(#wmg)">SAFAR RAIL</text>
+  </svg>
+</div>
+
+<header class="top">
+  <div class="brand"><b>सफ़र</b><span>SAFAR RAIL</span></div>
+  <div class="clock"><i class="dot"></i><span id="clk">--:--</span><span style="color:#4c5468">IST</span></div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ SEARCH ============ -->
+  <section class="view on" id="v-search">
+    <div class="hero" id="hero">
+      <div class="heroMedia">
+        <img class="heroImg" alt="Amrit Bharat Express at SMVT Bengaluru" decoding="async"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Amrit_Bharat_Express_on_standby_at_SMVT_Bengaluru.jpg/960px-Amrit_Bharat_Express_on_standby_at_SMVT_Bengaluru.jpg"
+          onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.replace('/960px-','/1280px-')}else{document.getElementById('hero').classList.add('noimg');this.remove()}">
+      </div>
+
+      <div class="heroTop">
+        <div class="kicker">Indian Railways · असली डेटा</div>
+        <h1>कहाँ जाना है?</h1>
+        <div class="sub">8,990 स्टेशन · ट्रेन टाइमिंग · कोच फॉर्मेशन</div>
+      </div>
+
+      <div class="searchCard">
+        <div class="field" id="fFrom">
+          <div class="pin">से</div>
+          <div class="box">
+            <div class="lab">From · कहाँ से</div>
+            <input id="inFrom" placeholder="कोड या नाम · code or name" autocomplete="off" autocapitalize="characters" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false">
+          </div>
+          <div class="code" id="cFrom" hidden></div>
+          <div class="ac" id="acFrom"></div>
+        </div>
+
+        <button class="swap" id="btnSwap" aria-label="swap">⇅</button>
+
+        <div class="field to" id="fTo">
+          <div class="pin">तक</div>
+          <div class="box">
+            <div class="lab">To · कहाँ तक</div>
+            <input id="inTo" placeholder="कोड या नाम · code or name" autocomplete="off" autocapitalize="characters" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false">
+          </div>
+          <div class="code" id="cTo" hidden></div>
+          <div class="ac" id="acTo"></div>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <div class="datefield grow">
+            <svg viewBox="0 0 24 24" style="width:17px;height:17px;flex:0 0 auto;stroke:#8f97ab;fill:none;stroke-width:1.8;stroke-linecap:round"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M8 3v4M16 3v4M3 10h18"></path></svg>
+            <input type="date" id="inDate">
+          </div>
+        </div>
+
+        <button class="go" id="btnGo">ट्रेनें दिखाओ · Show trains</button>
+      </div>
+
+      <div class="credit">Photo: Sameer2905 / Wikimedia Commons · CC BY-SA 4.0</div>
+    </div>
+
+    <div class="prof" id="prof"></div>
+
+    <div class="sec"><h2>तेज़ रास्ते</h2><div class="ln"></div></div>
+    <div class="chips" id="quick"></div>
+
+    <div id="results"></div>
+
+    <div class="sec"><h2>अभी क्या नहीं है</h2><div class="ln"></div></div>
+    <div id="locks"></div>
+    <div class="note">
+      <b>ईमानदारी वाली बात:</b> ये ऐप IRCTC या NTES का ऑफ़िशियल ऐप नहीं है। ट्रेन, टाइम और कोच की जानकारी सार्वजनिक
+      रेलवे सोर्स से आती है और बदल सकती है। टिकट, प्लेटफ़ॉर्म या ताज़ा स्टेटस के लिए NTES या <b>139</b> देखो।
+    </div>
+    <div class="credit2">Photos: Superfast1111, Ravi Dwivedi, Sameer2905, চ্যাম্পিয়ন স্টার ১ · Wikimedia Commons · CC BY-SA 3.0 / 4.0</div>
+    <div class="opens" id="opens" hidden></div>
+
+  </section>
+
+  <!-- ============ TRAIN ============ -->
+  <section class="view" id="v-train">
+    <div class="head">
+      <h2>ट्रेन नंबर से</h2>
+      <p>कोई भी ट्रेन नंबर डालो, पूरी जानकारी निकल आएगी</p>
+    </div>
+    <div class="field" style="margin-bottom:12px">
+      <div class="pin" style="background:linear-gradient(140deg,#ffd27a,#ff9a4d)">#</div>
+      <div class="box">
+        <div class="lab">Train number · ट्रेन नंबर</div>
+        <input id="inTrain" placeholder="12951" inputmode="numeric" autocomplete="off" maxlength="6">
+      </div>
+    </div>
+    <button class="go" id="btnTrain">ट्रेन देखो · Find train</button>
+    <div id="trainOut"></div>
+  </section>
+
+  <!-- ============ STATION ============ -->
+  <section class="view" id="v-station">
+    <div class="head">
+      <h2>स्टेशन खोजो</h2>
+      <p>8,900+ स्टेशन · कोड या नाम से</p>
+    </div>
+    <div class="field">
+      <div class="pin" style="background:linear-gradient(140deg,#c9b8ff,#a78bfa)">◎</div>
+      <div class="box">
+        <div class="lab">Station · स्टेशन</div>
+        <input id="inStn" placeholder="Hadapsar / HDP" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <div id="stnPop" class="chips" style="margin-top:12px"></div>
+    <div id="stnOut"></div>
+  </section>
+
+</div>
+
+<nav><div class="navin">
+  <button class="on" data-v="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>खोज
+  </button>
+  <button data-v="train">
+    <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="4"></rect><path d="M5 10h14M9 21l-2-4M15 21l2-4"></path></svg>ट्रेन
+  </button>
+  <button data-v="station">
+    <svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12"></path><path d="M9 20v-6h6v6"></path></svg>स्टेशन
+  </button>
+</div></nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ============================================================
+   SAFAR RAIL · single file · live public railway data
+   Sources (both allow direct browser fetch):
+     erail.in  public train search endpoints  -> trains, timings, coach formation
+     DataMeet  railways stations dataset      -> 8,990 station codes/names
+   No API key, no signup, no server, no build step.
+   ============================================================ */
+
+var ERAIL = "https://erail.in/rail/getTrains.aspx";
+var STN_URL = "https://raw.githubusercontent.com/datameet/railways/master/stations.json";
+var LS_STN = "safar.stn.v2", LS_HIST = "safar.hist.v1";
+
+/* offline starter list (real codes, used before the full list loads) */
+var ST_FALLBACK = ("PUNE=PUNE JN,HDP=HADAPSAR,DD=DAUND JN,SUR=SOLAPUR JN,PNVL=PANVEL,KYN=KALYAN JN,"
++"TNA=THANE,DR=MUMBAI DADAR CENTRAL,CSMT=C Shivaji Maharaj T,LTT=LOKMANYA TILAK TERM,KOP=C SHAHU M RAJ KOLHAPUR TERM,"
++"MAO=MADGAON,RN=RATNAGIRI,CHI=CHIPLUN,STR=SATARA,BSB=VARANASI JN,BSBS=Banaras,BXR=BUXAR,PRYJ=Prayagraj Jn,"
++"DBG=DARBHANGA JN,MFP=MUZAFFARPUR JN,LKO=LUCKNOW,GKP=GORAKHPUR JN,BUI=BALLIA,CPR=CHHAPRA,SEE=SONPUR JN,ARA=ARA,"
++"DDU=Dd Upadhyaya Jn,JNU=JAUNPUR JN,MGS=MUGHAL SARAI JN,PNBE=PATNA JN,NJP=NEW JALPAIGURI,HWH=HOWRAH JN,"
++"SDAH=KOLKATA SEALDAH,NDLS=NEW DELHI,NZM=DELHI H NIZAMUDDIN,BCT=MUMBAI CENTRAL,ST=SURAT,BRC=VADODARA JN,"
++"ADI=AHMEDABAD JN,ET=ITARSI JN,JHS=JHANSI JN,CNB=KANPUR CENTRAL,BPL=BHOPAL JN,NGP=NAGPUR,JBP=JABALPUR,"
++"R=RAIPUR JN,BBS=BHUBANESWAR,VSKP=VISHAKAPATNAM,BZA=VIJAYAWADA JN,MAS=CHENNAI CENTRAL,SBC=BANGALORE CITY JN,"
++"SC=SECUNDERABAD JN,HYB=HYDERABAD DECCAN,TVC=TRIVANDRUM CENTRAL,ERS=ERNAKULAM JN,TCR=THRISUR,SRR=SHORANUR JN,"
++"CLT=KOZHIKODE,CAN=KANNUR,MAJN=MANGALORE JN,UD=UDUPI,KAWR=KARWAR,AII=AJMER JN,JP=JAIPUR,UDZ=UDAIPUR CITY,"
++"AGC=AGRA CANTT,GWL=GWALIOR JN,JAT=JAMMU TAWI,ASR=AMRITSAR JN,LDH=LUDHIANA JN,CDG=CHANDIGARH,DLI=OLD DELHI,"
++"GZB=GHAZIABAD,MB=MORADABAD,BE=BAREILLY,SPN=SHAHJEHANPUR,HRI=HARDOI,BAL=BUDALUR,KOTA=KOTA JN,RTM=RATLAM JN,"
++"NAD=NAGDA JN,SWM=SAWAI MADHOPUR,BSZ=Bharwa Sumerpur").split(",");
+
+var IC={
+ alert:'<svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke:#ffb4b4;fill:none;stroke-width:1.8;stroke-linecap:round"><path d="M12 8v5M12 17h.01"></path><circle cx="12" cy="12" r="9"></circle></svg>',
+ train:'<svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke:#9fb0c9;fill:none;stroke-width:1.7;stroke-linecap:round"><rect x="5" y="3" width="14" height="14" rx="4"></rect><path d="M5 10h14M9 21l-2-4M15 21l2-4"></path></svg>',
+ cal:'<svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke:#9fb0c9;fill:none;stroke-width:1.7;stroke-linecap:round"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M8 3v4M16 3v4M3 10h18"></path></svg>',
+ search:'<svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke:#9fb0c9;fill:none;stroke-width:1.8;stroke-linecap:round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>',
+ stn:'<svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke:#9fb0c9;fill:none;stroke-width:1.7;stroke-linecap:round"><path d="M4 20V9l8-5 8 5v11"></path><path d="M9 20v-6h6v6"></path></svg>',
+ user:'<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#a9b4cb;fill:none;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="8" r="3.4"></circle><path d="M5 20c1.2-3.6 3.9-5.4 7-5.4s5.8 1.8 7 5.4"></path></svg>',
+ lock:'<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#8f97ab;fill:none;stroke-width:1.8;stroke-linecap:round"><rect x="4" y="10" width="16" height="10" rx="3"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg>'
+};
+
+var ST = [];          /* [code,name,state,zone] */
+var stReady = false;
+var state = { from:null, to:null, date:null, sort:"dep", results:null };
+var quietUntil = 0;   /* swallow the leftover click a tap can send after a pick */
+
+/* ---------- tiny helpers ---------- */
+function $(s){ return document.querySelector(s); }
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function toast(msg){ var t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(function(){ t.classList.remove("on"); },2200); }
+
+/* erail times look like 16.15 or 08.32 */
+function hhmm(v){
+  if(!v || v==="None" || v==="First" || v==="Last") return "--:--";
+  var m=String(v).match(/^(\d{1,2})[.:](\d{2})/); if(!m) return "--:--";
+  return (m[1].length<2?"0"+m[1]:m[1])+":"+m[2];
+}
+/* duration 27.10 -> 27h 10m */
+function dur(v){
+  if(!v) return "";
+  var m=String(v).match(/^(\d{1,3})[.:](\d{2})$/); if(!m) return "";
+  var h=+m[1], mi=+m[2];
+  if(!h && !mi) return "";
+  return (h? h+"h ":"")+(mi? mi+"m":"");
+}
+function durMin(v){ var m=String(v||"").match(/^(\d{1,3})[.:](\d{2})$/); return m? (+m[1]*60 + +m[2]) : 99999; }
+function dayIdx(){ return (new Date().getDay()+6)%7; } /* Mon=0 */
+var DAYS=["M","T","W","T","F","S","S"];
+function runsOn(daysStr, idx){ return !!daysStr && daysStr.charAt(idx)==="1"; }
+</script>
+<script>
+/* ============ stations ============ */
+function stObj(code,name,st,zone){ return {code:code,name:name,state:st||"",zone:zone||""}; }
+function fallbackStations(){
+  return ST_FALLBACK.map(function(p){ var i=p.indexOf("="); return stObj(p.slice(0,i),p.slice(i+1),"",""); });
+}
+function loadStations(){
+  ST = fallbackStations();
+  var cached = lsGet(LS_STN);
+  if(cached && cached.length>1000){ ST=cached; stReady=true; }
+  fetch(STN_URL,{cache:"force-cache"}).then(function(r){
+    if(!r.ok) throw new Error("stn "+r.status);
+    return r.json();
+  }).then(function(d){
+    var arr=[];
+    (d.features||[]).forEach(function(f){
+      var p=f.properties||{}, c=(p.code||"").toUpperCase();
+      if(!c || !p.name || c.indexOf("XX-")===0) return;
+      arr.push([c,p.name,p.state||"",p.zone||""]);
+    });
+    if(arr.length>1000){ ST=arr; stReady=true; lsSet(LS_STN,arr); }
+    if($("#v-station").classList.contains("on")) renderStnSearch($("#inStn").value,true);
+  }).catch(function(){ /* offline: fallback list stays */ });
+}
+function searchStations(q,limit){
+  var s=String(q||"").trim().toUpperCase();
+  if(!s) return [];
+  var out=[];
+  for(var i=0;i<ST.length;i++){
+    var r=ST[i], code=r[0], name=(r[1]||"").toUpperCase(), sc=-1;
+    if(code===s) sc=0;
+    else if(code.indexOf(s)===0) sc=1;
+    else if(name.indexOf(s)===0) sc=2;
+    else if(name.indexOf(" "+s)>0) sc=3;
+    else if(name.indexOf(s)>0) sc=4;
+    else if(code.indexOf(s)>0) sc=5;
+    if(sc>=0) out.push({s:sc,c:code,n:r[1],st:r[2],z:r[3],len:name.length});
+  }
+  out.sort(function(a,b){ return a.s-b.s || a.len-b.len || a.c.localeCompare(b.c); });
+  return out.slice(0,limit||24);
+}
+function resolveStation(text){
+  var s=String(text||"").trim();
+  if(!s) return null;
+  if(state.from && (state.from.code===s.toUpperCase() || state.from.name===s)) return state.from;
+  if(state.to && (state.to.code===s.toUpperCase() || state.to.name===s)) return state.to;
+  var m=searchStations(s,1);
+  return m.length? {code:m[0].c,name:m[0].n,state:m[0].st,zone:m[0].z} : null;
+}
+
+/* ============ autocomplete ============ */
+function wireStationField(inputSel, acSel, which){
+  var input=$(inputSel), ac=$(acSel), field=input.closest(".field");
+  var idx=-1, lastPick=0;
+  if(ac.parentNode!==document.body) document.body.appendChild(ac);   /* lift above the card so it cannot be covered */
+  function close(){ ac.classList.remove("show"); field.classList.remove("on"); input.setAttribute("aria-expanded","false"); idx=-1; }
+  function buttons(){ return ac.querySelectorAll("button"); }
+  function mark(i){
+    var bs=buttons(); if(!bs.length) return;
+    idx = i<0 ? 0 : (i>=bs.length ? bs.length-1 : i);
+    for(var k=0;k<bs.length;k++) bs[k].classList.toggle("hl", k===idx);
+    var b=bs[idx];
+    if(b.offsetTop < ac.scrollTop) ac.scrollTop=b.offsetTop;
+    else if(b.offsetTop+b.offsetHeight > ac.scrollTop+ac.clientHeight) ac.scrollTop=b.offsetTop+b.offsetHeight-ac.clientHeight;
+  }
+  function pick(r){
+    state[which]={code:r.c,name:r.n,state:r.st||"",zone:r.z||""};
+    input.value=r.n;
+    var chip = which==="from"? $("#cFrom"):$("#cTo");
+    chip.textContent=r.c; chip.hidden=false;
+    setTimeout(function(){ close(); input.blur(); }, 240);
+  }
+  function choose(i){
+    var r=(ac._list||[])[i]; if(!r) return;
+    var now=Date.now(); if(now-lastPick<250) return; lastPick=now;
+    quietUntil=Date.now()+400;      /* ignore the stray click the browser sends after a tap */
+    pick(r);
+  }
+  function paint(){
+    var q=input.value.trim();
+    if(q.length<1){ close(); return; }
+    var list=searchStations(q,20);
+    ac.innerHTML=""; ac._list=list;
+    if(!list.length){
+      ac.innerHTML='<div class="empty">कोई स्टेशन नहीं मिला · no station matched</div>';
+    } else {
+      list.forEach(function(r,i){
+        var b=el("button"); b.dataset.i=i;
+        b.innerHTML='<span class="c">'+esc(r.c)+'</span><span class="n">'+esc(r.n)+'</span>'+
+          (r.st? '<span class="s">'+esc(r.st)+'</span>' : (r.z? '<span class="s">'+esc(r.z)+'</span>':""));
+        b.addEventListener("mouseenter",function(){ mark(i); });
+        ac.appendChild(b);
+      });
+    }
+    var r0=field.getBoundingClientRect();
+    ac.style.position="fixed"; ac.style.left=r0.left+"px"; ac.style.top=(r0.bottom+8)+"px";
+    ac.style.width=r0.width+"px"; ac.style.right="auto";
+    ac.classList.add("show"); field.classList.add("on"); input.setAttribute("aria-expanded","true");
+    mark(0);   /* first match is highlighted the moment the list appears */
+  }
+  function onPress(e){
+    var b=(e.target&&e.target.closest)?e.target.closest(".ac button"):null;
+    if(!b) return;
+    if(e.cancelable) e.preventDefault();   /* keep focus so the list cannot vanish before the tap lands */
+    choose(+b.dataset.i);
+  }
+  ac.addEventListener("pointerdown",onPress,true);
+  ac.addEventListener("mousedown",onPress,true);
+  input.addEventListener("input",function(){
+    state[which]=null;
+    var chip = which==="from"? $("#cFrom"):$("#cTo"); chip.hidden=true;
+    paint();
+  });
+  input.addEventListener("focus",function(){ if(input.value.trim()) paint(); });
+  input.addEventListener("keydown",function(e){
+    if(!ac.classList.contains("show")){
+      if(e.key==="Enter"){
+        var l=searchStations(input.value,1);
+        if(l.length){ e.preventDefault(); pick({c:l[0].c,n:l[0].n,st:l[0].st,z:l[0].z}); }
+      }
+      return;
+    }
+    if(e.key==="ArrowDown"){ e.preventDefault(); mark(idx+1); }
+    else if(e.key==="ArrowUp"){ e.preventDefault(); mark(idx-1); }
+    else if(e.key==="Enter"){ e.preventDefault(); choose(idx<0?0:idx); }
+    else if(e.key==="Escape"){ e.preventDefault(); close(); }
+    else if(e.key==="Tab"){ close(); }
+  });
+  input.addEventListener("blur",function(){ setTimeout(close,220); });
+}
+function setStation(which, code, name){
+  state[which]={code:code,name:name,state:"",zone:""};
+  var input = which==="from"? $("#inFrom"):$("#inTo");
+  var chip = which==="from"? $("#cFrom"):$("#cTo");
+  input.value=name||code; chip.textContent=code; chip.hidden=false;
+}
+
+/* ============ tabs, clock, boot ============ */
+function showView(v){
+  document.querySelectorAll(".view").forEach(function(s){ s.classList.toggle("on", s.id==="v-"+v); });
+  document.querySelectorAll("nav .navin button").forEach(function(b){ b.classList.toggle("on", b.dataset.v===v); });
+  wmOn(v==="search" && !(state.results&&state.results.length));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function tickClock(){
+  try{
+    var t=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"});
+    $("#clk").textContent=t;
+  }catch(e){}
+}
+</script>
+<script>
+/* ============ erail ============ */
+function erailFetch(params){
+  var q=new URLSearchParams(params);
+  return fetch(ERAIL+"?"+q.toString(),{cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("rail "+r.status);
+    return r.text();
+  }).then(function(t){ return String(t||"").trim(); });
+}
+var SEAT_CLASSES=["1A","2A","3A","3E","EC","CC","SL","2S","FC","VS"];
+function coachList(str){
+  if(!str) return [];
+  return str.split(":").filter(Boolean).map(function(g){
+    var p=g.split(",");
+    return {name:(p[0]||"").trim(), id:(p[1]||"").trim(), cls:(p[2]||"").trim().toUpperCase()};
+  });
+}
+function classesOf(str){
+  var out=[];
+  coachList(str).forEach(function(c){ if(SEAT_CLASSES.indexOf(c.cls)>=0 && out.indexOf(c.cls)<0) out.push(c.cls); });
+  return out;
+}
+function badgeFor(type,desc,name){
+  var t=(type||"")+" "+(desc||"")+" "+(name||"");
+  if(/RAJDHANI/i.test(t)) return {t:"Rajdhani",c:"raj",p:"raj"};
+  if(/VANDE/i.test(t)) return {t:"Vande",c:"vb",p:"vb"};
+  if(/AMRIT/i.test(t)) return {t:"Amrit",c:"ab",p:"ab"};
+  if(/SHATABDI/i.test(t)) return {t:"Shatabdi",c:"vb",p:"shat"};
+  if(/DURONTO/i.test(t)) return {t:"Duronto",c:"vb",p:"me"};
+  if(/TEJAS/i.test(t)) return {t:"Tejas",c:"vb",p:"me"};
+  if(/GARIB/i.test(t)) return {t:"Garib Rath",c:"ab",p:"me"};
+  if(/SUPERFAST/i.test(t)) return {t:"Superfast",c:"",p:"me"};
+  if(/MEMU|PASSENGER|DEMU/i.test(t)) return {t:"Passenger",c:"",p:"me"};
+  var short=(desc||type||"Train").replace(/_/g," ").trim();
+  if(/^mail/i.test(short)) short="Mail/Exp";
+  if(/^passenger/i.test(short)) short="Passenger";
+  return {t:short,c:"",p:"me"};
+}
+/* small generic train marks, one per train type. Not a photo of the train: a drawn icon. */
+var MARKS={
+  loco:'<svg viewBox="0 0 24 24"><path d="M5 18V10a4 4 0 014-4h6a4 4 0 014 4v8"/><path d="M5 18h14"/><path d="M9 6.5h6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/><path d="M12 6V3.2M9.4 3.2h5.2"/></svg>',
+  aero:'<svg viewBox="0 0 24 24"><path d="M3.5 16.5c3.6-1 6.4-3.4 8.5-7 2.1 3.6 4.9 6 8.5 7"/><path d="M3.5 16.5h17"/><path d="M8 16.5v2.5M16 16.5v2.5"/><path d="M12 9.5V6.2"/></svg>',
+  coaches:'<svg viewBox="0 0 24 24"><path d="M3 16V11a2.5 2.5 0 012.5-2.5H9"/><path d="M9.5 16V9.5h5V16"/><path d="M15.5 16V9.5H21"/><path d="M3 16h18"/><circle cx="5.6" cy="16" r="1.4"/><circle cx="18.4" cy="16" r="1.4"/></svg>'
+};
+var PHOTO={
+  raj:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/12952_Mumbai_Rajdhani_Express_with_a_WAP_7_engine_at_New_Delhi.jpg/250px-12952_Mumbai_Rajdhani_Express_with_a_WAP_7_engine_at_New_Delhi.jpg",
+  vb:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Vande_Bharat_Express_train.jpg/250px-Vande_Bharat_Express_train.jpg",
+  ab:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Amrit_Bharat_Express_on_standby_at_SMVT_Bengaluru.jpg/250px-Amrit_Bharat_Express_on_standby_at_SMVT_Bengaluru.jpg",
+  shat:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/SC-PUNE_Shatabdi_31082017.jpg/250px-SC-PUNE_Shatabdi_31082017.jpg",
+  me:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/WAP-7_Rail_Engine_curving_towards_Kolkata_Station.jpg/250px-WAP-7_Rail_Engine_curving_towards_Kolkata_Station.jpg"
+};
+function thumbFor(p,big){
+  var key=p||"me", g = key==="vb" ? "aero" : (key==="ab" ? "coaches" : "loco");
+  return '<span class="tph '+(big?"big":"")+' '+key+'"><img src="'+(PHOTO[key]||PHOTO.me)+'" loading="lazy" decoding="async" alt="" '+
+    'onerror="this.parentNode.classList.add(\'noimg\');this.remove()">'+
+    '<span class="tmk">'+MARKS[g]+'</span></span>';
+}
+function markFor(c){
+  var g = c==="vb" ? "aero" : (c==="ab" ? "coaches" : "loco");
+  return '<div class="tmark '+(c||"me")+'">'+MARKS[g]+'</div>';
+}
+function parseTrains(txt){
+  var parts=txt.split("^"), head=(parts[0]||"").split("~");
+  var out={from:{code:head[1]||"",name:head[2]||""},to:{code:head[3]||"",name:head[4]||""},list:[],none:false};
+  if(/No direct trains/i.test(parts[0]||"") || parts.length<2){ out.none=true; return out; }
+  for(var i=1;i<parts.length;i++){
+    var f=parts[i].split("~");
+    if(!f[0]) continue;
+    out.list.push({
+      no:f[0], name:f[1]||"",
+      fromName:f[6]||"", fromCode:f[7]||"", toName:f[8]||"", toCode:f[9]||"",
+      dep:f[10]||"", arr:f[11]||"", dur:f[12]||"", days:f[13]||"",
+      type:f[32]||"", dist:parseInt(f[39],10)||0, speed:parseInt(f[40],10)||0,
+      lhb:(f[24]==="1"),
+      desc:f[50]||"", zone:f[53]||"", rake:f[56]||"", coach:f[59]||""
+    });
+  }
+  return out;
+}
+function parseOne(txt){
+  var r=parseTrains(txt);
+  if(!r.list.length) return null;
+  var t=r.list[0];
+  t.fromName=t.fromName||r.from.name; t.toName=t.toName||r.to.name;
+  return t;
+}
+
+/* ============ between search ============ */
+var lastQuery=null;
+function searchBetween(){
+  var a=state.from||resolveStation($("#inFrom").value);
+  var b=state.to||resolveStation($("#inTo").value);
+  if(!a){ toast("कहाँ से? स्टेशन चुनो"); $("#inFrom").focus(); return; }
+  if(!b){ toast("कहाँ तक? स्टेशन चुनो"); $("#inTo").focus(); return; }
+  if(a.code===b.code){ toast("दोनों स्टेशन एक ही हैं"); return; }
+  state.from=a; state.to=b;
+  setStation("from",a.code,a.name); setStation("to",b.code,b.name);
+  lastQuery={a:a,b:b};
+  wmOn(false);
+  var box=$("#results");
+  var go=$("#btnGo"); if(go){ go.disabled=true; go.dataset.lbl=go.textContent; go.textContent="खोज रहे हैं…"; }
+  function done(){ if(go){ go.disabled=false; go.textContent=go.dataset.lbl||"ट्रेनें दिखाओ · Show trains"; } }
+  box.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
+  pushHist(a.code,b.code);
+  erailFetch({Station_From:a.code,Station_To:b.code,DataSource:0,Language:0,Cache:"Y"})
+  .then(function(txt){
+    state.results=parseTrains(txt);
+    done();
+    renderResults();
+    var rb=$("#results");
+    if(rb && rb.scrollIntoView) setTimeout(function(){ rb.scrollIntoView({behavior:"smooth",block:"start"}); },80);
+  })
+  .catch(function(e){
+    done();
+    box.innerHTML='<div class="empty"><div class="ic">'+IC.alert+'</div><b>डेटा नहीं आ पाया</b>'+
+      '<span>रेलवे सोर्स से कनेक्ट नहीं हुआ ('+esc(e.message||"network")+'). इंटरनेट देखो और दोबारा कोशिश करो.</span>'+
+      '<button class="btn" style="margin-top:12px" onclick="searchBetween()">दोबारा कोशिश</button></div>';
+  });
+}
+
+function dayChips(days, selIdx){
+  var h='<div class="days">';
+  for(var i=0;i<7;i++){
+    var on=days.charAt(i)==="1";
+    h+='<span class="day'+(on?" on":"")+(i===dayIdx()?" today":"")+'">'+DAYS[i]+'</span>';
+  }
+  return h+"</div>";
+}
+
+function wmOn(on){ var w=document.querySelector(".wm"); if(w) w.classList.toggle("off",!on); }
+function renderResults(){
+  var box=$("#results"), r=state.results;
+  if(!r) return;
+  if(r.none || !r.list.length){
+    box.innerHTML='<div class="empty"><div class="ic">'+IC.train+'</div><b>सीधी ट्रेन नहीं मिली</b>'+
+      '<span>'+esc(r.from.code||"?")+' → '+esc(r.to.code||"?")+' के बीच कोई डायरेक्ट ट्रेन इस सोर्स में नहीं है। बड़े जंक्शन से होकर देखो, जैसे PUNE या PRYJ.</span></div>';
+    return;
+  }
+  var selDate = $("#inDate").value ? new Date($("#inDate").value+"T00:00:00") : new Date();
+  var idx=(selDate.getDay()+6)%7;
+  var onlyDay = state.sort==="only";
+  var list=r.list.slice();
+  if(onlyDay) list=list.filter(function(t){ return runsOn(t.days,idx); });
+  if(state.sort==="dur") list.sort(function(a,b){ return durMin(a.dur)-durMin(b.dur); });
+  else list.sort(function(a,b){ return a.dep.localeCompare(b.dep); });
+
+  var when = selDate.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+  var shortWhen = selDate.getDate()+" "+selDate.toLocaleDateString("en-IN",{month:"short"});
+  var h='<div class="sec sticky"><h2>'+list.length+' ट्रेनें · '+esc(r.from.code)+" → "+esc(r.to.code)+'</h2><div class="ln"></div></div>';
+  h+='<div class="chips" style="margin-bottom:12px">'+
+     '<button class="chip'+(state.sort==="dep"?" on":"")+'" data-sort="dep">जल्दी निकलने वाली</button>'+
+     '<button class="chip'+(state.sort==="dur"?" on":"")+'" data-sort="dur">सबसे तेज़</button>'+
+     '<button class="chip'+(state.sort==="only"?" on":"")+'" data-sort="only">सिर्फ़ '+esc(shortWhen)+' वाली</button>'+
+     '</div>';
+  if(!list.length){
+    h+='<div class="empty"><div class="ic">'+IC.cal+'</div><b>उस दिन कोई ट्रेन नहीं</b><span>दूसरी तारीख चुनो या फ़िल्टर हटाओ.</span></div>';
+    box.innerHTML=h;
+    wireSort(box); return;
+  }
+  list.forEach(function(t){
+    var b=badgeFor(t.type,t.desc,t.name);
+    var runs=runsOn(t.days,idx);
+    h+='<div class="card acc-'+b.c+'" data-no="'+esc(t.no)+'">'+
+      '<div class="hd">'+thumbFor(b.p)+'<span class="tno">'+esc(t.no)+'</span><span class="tname">'+esc(t.name)+'</span>'+
+      '<span class="badge '+b.c+'">'+esc(b.t)+'</span></div>'+
+      '<div class="journey">'+
+        '<div class="stn"><div class="t">'+hhmm(t.dep)+'</div><div class="c">'+esc(t.fromCode)+'</div></div>'+
+        '<div class="rail"><span class="dur">'+esc(dur(t.dur)||"")+'</span></div>'+
+        '<div class="stn right"><div class="t">'+hhmm(t.arr)+'</div><div class="c">'+esc(t.toCode)+'</div></div>'+
+      '</div>'+
+      '<div class="meta">'+
+        (t.dist?'<span><b>'+t.dist+'</b> km</span>':"")+
+        (t.speed?'<span class="sep">·</span><span><b>'+t.speed+'</b> km/h</span>':"")+
+        (t.zone?'<span class="sep">·</span><span><b>'+esc(t.zone)+'</b></span>':"")+
+        (t.lhb?'<span class="sep">·</span><span class="lhb">LHB</span>':"")+
+        (!runs?'<span class="notday" style="margin-left:auto">'+esc(shortWhen)+' को नहीं</span>':"")+
+      '</div>'+
+      (t.fromName?'<div class="route">'+esc(t.fromName)+' → '+esc(t.toName)+'</div>':"")+
+      '<div class="foot">'+dayChips(t.days,idx)+
+        '<div class="cls">'+classesOf(t.coach).map(function(c){ return '<span class="cl">'+c+'</span>'; }).join("")+'</div>'+
+      '</div>'+
+    '</div>';
+  });
+  box.innerHTML=h;
+  wireSort(box);
+  var sc=box.querySelector(".coaches"); if(sc) sc.scrollLeft=0;
+  box.querySelectorAll(".card").forEach(function(c){
+    c.onclick=function(){
+      var no=c.dataset.no;
+      var t=r.list.filter(function(x){ return x.no===no; })[0];
+      if(t) openTrainSheet(t);
+    };
+  });
+}
+function wireSort(box){
+  box.querySelectorAll("[data-sort]").forEach(function(b){
+    b.onclick=function(){ state.sort=b.dataset.sort; renderResults(); };
+  });
+}
+</script>
+<script>
+/* ============ train sheet ============ */
+function showSheet(html){
+  $("#sheetBody").innerHTML=html;
+  $("#sheet").classList.add("on");
+  $("#scrim").classList.add("on");
+  document.body.style.overflow="hidden";
+}
+function hideSheet(){
+  $("#sheet").classList.remove("on");
+  $("#scrim").classList.remove("on");
+  document.body.style.overflow="";
+}
+function coachStrip(str){
+  var cs=coachList(str);
+  if(!cs.length) return '<div class="src">इस ट्रेन का कोच फॉर्मेशन सोर्स में नहीं मिला.</div>';
+  var h='<div class="coaches">';
+  var KNOWN={En:1,"1A":1,"2A":1,"3A":1,"3E":1,SL:1,"2S":1,CC:1,EC:1,FC:1,PC:1,GN:1,VP:1,LPR:1,BE:1};
+  cs.forEach(function(c){
+    var raw=c.cls, isEng = /^en$/i.test(raw), key = isEng ? "En" : raw.toUpperCase();
+    if(!KNOWN[key]) key = "GN";
+    var lbl = isEng ? "ENG" : (c.id||c.name||raw).replace(/[^A-Za-z0-9]/g,"").slice(0,5);
+    h+='<div class="coach c-'+key+'" title="'+esc(c.cls)+'">'+esc(lbl||raw)+'</div>';
+  });
+  h+="</div>";
+  var counts={};
+  cs.forEach(function(c){ if(c.cls) counts[c.cls]=(counts[c.cls]||0)+1; });
+  var keys=Object.keys(counts).filter(function(k){ return k!=="En"; });
+  h+='<div class="legend">'+keys.map(function(k){ return '<span>'+esc(k)+" ×"+counts[k]+"</span>"; }).join("")+"</div>";
+  return h;
+}
+function openTrainSheet(t, fromList){
+  var b=badgeFor(t.type,t.desc,t.name);
+  var cls=classesOf(t.coach);
+  var html='<div class="hd" style="display:flex;align-items:center;gap:11px">'+thumbFor(b.p,true)+
+    '<span class="tno">'+esc(t.no)+'</span><span class="badge '+b.c+'">'+esc(b.t)+'</span></div>'+
+    '<h3 style="margin-top:10px">'+esc(t.name)+'</h3>'+
+    '<div class="sub">'+esc(t.fromName||"")+' ('+esc(t.fromCode||"")+') → '+esc(t.toName||"")+' ('+esc(t.toCode||"")+')</div>'+
+    '<div class="journey" style="margin-top:18px">'+
+      '<div class="stn"><div class="t">'+hhmm(t.dep)+'</div><div class="c">'+esc(t.fromCode||"")+'</div></div>'+
+      '<div class="rail"><span class="dur">'+esc(dur(t.dur)||"")+'</span></div>'+
+      '<div class="stn right"><div class="t">'+hhmm(t.arr)+'</div><div class="c">'+esc(t.toCode||"")+'</div></div>'+
+    '</div>'+
+    '<div class="kv">'+
+      '<div><div class="k">Distance</div><div class="v">'+(t.dist? t.dist+" km":"--")+'</div></div>'+
+      '<div><div class="k">Avg speed</div><div class="v">'+(t.speed? t.speed+" km/h":"--")+'</div></div>'+
+      '<div><div class="k">Zone</div><div class="v">'+esc(t.zone||"--")+'</div></div>'+
+      '<div><div class="k">Type</div><div class="v" style="font-size:13px">'+esc((t.desc||t.type||badgeFor(t.type,t.desc,t.name).t||"--").replace(/_/g," "))+(t.lhb?' · LHB':'')+'</div></div>'+
+    '</div>'+
+    '<div class="sec"><h2>चलने के दिन</h2><div class="ln"></div></div>'+
+    dayChips(t.days,dayIdx())+
+    (cls.length? '<div class="sec"><h2>क्लास</h2><div class="ln"></div></div><div class="cls">'+cls.map(function(c){ return '<span class="cl">'+c+'</span>'; }).join("")+"</div>" : "")+
+    '<div class="sec"><h2>कोच फॉर्मेशन</h2><div class="ln"></div></div>'+
+    coachStrip(t.coach)+
+    (t.rake? '<div class="src">इसी रेक पर और ट्रेनें: '+esc(t.rake.split(",").filter(function(x){ return x!==t.no; }).join(", "))+'</div>' : "")+
+    '<button class="btn acc" id="shShare"><svg viewBox="0 0 24 24" style="width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 15V4M8 8l4-4 4 4"></path><path d="M4 14v5a1 1 0 001 1h14a1 1 0 001-1v-5"></path></svg> शेयर करो</button>'+
+    '<div class="src">सोर्स: erail.in का सार्वजनिक ट्रेन डेटा · बदल सकता है, टिकट से पहले NTES/139 देखो.</div>';
+  showSheet(html);
+  var cs=$("#sheetBody .coaches"); if(cs) cs.scrollLeft=0;
+  $("#shShare").onclick=function(){
+    var txt=t.no+" "+t.name+"\n"+hhmm(t.dep)+" "+t.fromCode+" → "+hhmm(t.arr)+" "+t.toCode+
+      (t.dur? "\n"+dur(t.dur):"")+(t.dist? " · "+t.dist+" km":"")+"\n— SAFAR";
+    if(navigator.share){ navigator.share({text:txt}).catch(function(){}); }
+    else { navigator.clipboard&&navigator.clipboard.writeText(txt); toast("कॉपी हो गया"); }
+  };
+}
+
+/* ============ train by number ============ */
+function findTrain(){
+  var no=($("#inTrain").value||"").replace(/\D/g,"");
+  var out=$("#trainOut");
+  if(no.length<4){ toast("4-6 अंकों का नंबर डालो"); return; }
+  out.innerHTML='<div class="sk"></div>';
+  erailFetch({TrainNo:no,DataSource:0,Language:0,Cache:"Y"}).then(function(txt){
+    var t=parseOne(txt);
+    if(!t){ out.innerHTML='<div class="empty"><div class="ic">'+IC.search+'</div><b>ये नंबर नहीं मिला</b><span>ट्रेन नंबर चेक करो.</span></div>'; return; }
+    out.innerHTML="";
+    var b=badgeFor(t.type,t.desc,t.name);
+    var card=el("div","card");
+    card.innerHTML='<div class="hd">'+thumbFor(b.p)+'<span class="tno">'+esc(t.no)+'</span><span class="tname">'+esc(t.name)+'</span>'+
+      '<span class="badge '+b.c+'">'+esc(b.t)+'</span></div>'+
+      '<div class="journey"><div class="stn"><div class="t">'+hhmm(t.dep)+'</div><div class="c">'+esc(t.fromCode)+'</div></div>'+
+      '<div class="rail"><span class="dur">'+esc(dur(t.dur)||"")+'</span></div>'+
+      '<div class="stn right"><div class="t">'+hhmm(t.arr)+'</div><div class="c">'+esc(t.toCode)+'</div></div></div>'+
+      '<div class="meta">'+(t.dist?'<span><b class="k">'+t.dist+'</b> km</span>':"")+
+      (t.speed?'<span><b class="k">'+t.speed+'</b> km/h</span>':"")+(t.lhb?'<span class="lhb">LHB</span>':"")+
+      '<span>'+esc(t.fromName)+' → '+esc(t.toName)+'</span></div>'+dayChips(t.days,dayIdx());
+    card.onclick=function(){ openTrainSheet(t); };
+    out.appendChild(card);
+    openTrainSheet(t);
+  }).catch(function(e){
+    out.innerHTML='<div class="empty"><div class="ic">'+IC.alert+'</div><b>डेटा नहीं आ पाया</b><span>'+esc(e.message||"network")+'</span></div>';
+  });
+}
+
+/* ============ station view ============ */
+var POP=["HDP","PUNE","CSMT","LTT","BSB","BXR","PRYJ","DBG","LKO","GKP","NDLS","HWH","MAS","SBC"];
+function renderPopular(){
+  var box=$("#stnPop"); if(!box) return;
+  box.innerHTML=POP.map(function(c){ return '<button class="chip" data-c="'+c+'"><b>'+c+'</b></button>'; }).join("");
+  box.querySelectorAll(".chip").forEach(function(b){
+    b.onclick=function(){ $("#inStn").value=b.dataset.c; renderStnSearch(b.dataset.c); };
+  });
+}
+function renderStnSearch(q,silent){
+  var out=$("#stnOut"); if(!out) return;
+  q=String(q||"").trim();
+  var pop=$("#stnPop"); if(pop) pop.style.display = q ? "none" : "flex";
+  if(!q){ out.innerHTML=''; return; }
+  var list=searchStations(q,30);
+  if(!list.length){
+    out.innerHTML='<div class="empty"><div class="ic">'+IC.stn+'</div><b>कोई स्टेशन नहीं मिला</b><span>कोड या नाम के कुछ अक्षर डालो, जैसे HDP या HADAPSAR.</span></div>';
+    return;
+  }
+  var h='<div class="sec"><h2>'+list.length+' स्टेशन</h2><div class="ln"></div></div>';
+  list.forEach(function(r){
+    h+='<div class="card" data-c="'+esc(r.c)+'" data-n="'+esc(r.n)+'">'+
+      '<div class="hd"><span class="tno" style="color:var(--cy);background:rgba(58,212,255,.09);border-color:rgba(58,212,255,.3)">'+esc(r.c)+'</span>'+
+      '<span class="tname">'+esc(r.n)+'</span>'+
+      (r.st? '<span class="badge">'+esc(r.st)+'</span>' : (r.z? '<span class="badge">'+esc(r.z)+'</span>':""))+
+      '</div></div>';
+  });
+  out.innerHTML=h;
+  out.querySelectorAll(".card").forEach(function(c){
+    c.onclick=function(){ openStation(c.dataset.c,c.dataset.n); };
+  });
+}
+function openStation(code,name){
+  var rec=null;
+  for(var i=0;i<ST.length;i++){ if(ST[i][0]===code){ rec=ST[i]; break; } }
+  var st=rec?rec[2]:"", z=rec?rec[3]:"";
+  showSheet(
+    '<div class="hd" style="display:flex;align-items:center;gap:9px"><span class="tno" style="color:var(--cy);background:rgba(58,212,255,.09);border-color:rgba(58,212,255,.3)">'+esc(code)+'</span></div>'+
+    '<h3 style="margin-top:10px">'+esc(name)+'</h3>'+
+    '<div class="sub">'+(st?esc(st):"भारतीय रेलवे")+(z? " · ज़ोन "+esc(z):"")+'</div>'+
+    '<div class="kv"><div><div class="k">Station code</div><div class="v">'+esc(code)+'</div></div>'+
+    '<div><div class="k">Zone</div><div class="v">'+esc(z||"--")+'</div></div></div>'+
+    '<button class="btn acc" id="stFrom">इससे चलो (From)</button>'+
+    '<button class="btn" id="stTo">यहाँ तक (To)</button>'+
+    '<div class="src">स्टेशन डेटा: DataMeet Indian Railways open dataset.</div>'
+  );
+  $("#stFrom").onclick=function(){ setStation("from",code,name); hideSheet(); showView("search"); };
+  $("#stTo").onclick=function(){ setStation("to",code,name); hideSheet(); showView("search"); };
+}
+</script>
+<script>
+/* ============ honest "not available" list ============ */
+var LOCKS=[
+  ["PNR स्टेटस","IRCTC का PNR डेटा key/लाइसेंस वाला API है. बिना key के नकली स्टेटस नहीं दिखाऊँगा."],
+  ["लाइव रनिंग स्टेटस","NTES का live डेटा browser से सीधे नहीं खुलता, और उसका free API नहीं है. इसलिए ये बंद है."],
+  ["सीट अवेलेबिलिटी","IRCTC लॉगिन और paid API चाहिए. free में सही डेटा नहीं मिलता, तो नहीं दिखा रहा."],
+  ["हर स्टॉप की पूरी लिस्ट","स्टॉप-दर-स्टॉप टाइमिंग का free सोर्स जो सीधे browser से खुले, अभी नहीं मिला. इसलिए यहाँ boarding और पहुँचने का टाइम दिखता है."],
+  ["प्लेटफ़ॉर्म नंबर","प्लेटफ़ॉर्म सिर्फ़ NTES के live बोर्ड पर मिलता है, वो सोर्स यहाँ से नहीं खुलता."]
+];
+function renderLocks(){
+  $("#locks").innerHTML=LOCKS.map(function(l){
+    return '<div class="lock"><div class="li">'+IC.lock+'</div><div><b>'+esc(l[0])+'</b><span>'+esc(l[1])+'</span></div></div>';
+  }).join("");
+}
+
+/* ============ quick routes + history ============ */
+var QUICK=[["HDP","BSB"],["PUNE","BSB"],["CSMT","NDLS"],["PUNE","DBG"],["LTT","BUI"],["PNVL","MAO"]];
+function nameOf(code){
+  for(var i=0;i<ST.length;i++){ if(ST[i][0]===code) return ST[i][1]; }
+  for(var j=0;j<ST_FALLBACK.length;j++){ var p=ST_FALLBACK[j]; if(p.slice(0,p.indexOf("="))===code) return p.slice(p.indexOf("=")+1); }
+  return code;
+}
+function renderQuick(){
+  var h="";
+  QUICK.forEach(function(q){
+    h+='<button class="chip" data-a="'+q[0]+'" data-b="'+q[1]+'"><b>'+q[0]+'</b> → <b>'+q[1]+'</b></button>';
+  });
+  var hist=lsGet(LS_HIST)||[];
+  hist.slice(0,4).forEach(function(pair){
+    var p=pair.split("|"); if(p.length!==2) return;
+    if(QUICK.some(function(q){ return q[0]===p[0]&&q[1]===p[1]; })) return;
+    h+='<button class="chip" data-a="'+esc(p[0])+'" data-b="'+esc(p[1])+'">'+esc(p[0])+' → '+esc(p[1])+'</button>';
+  });
+  var box=$("#quick"); box.innerHTML=h;
+  box.querySelectorAll(".chip").forEach(function(b){
+    b.onclick=function(){
+      var a=b.dataset.a, bb=b.dataset.b;
+      setStation("from",a,nameOf(a)); setStation("to",bb,nameOf(bb));
+      searchBetween();
+    };
+  });
+}
+function pushHist(a,b){
+  var hist=lsGet(LS_HIST)||[];
+  var key=a+"|"+b;
+  hist=hist.filter(function(x){ return x!==key; });
+  hist.unshift(key); lsSet(LS_HIST,hist.slice(0,12));
+}
+
+/* ============ local profile (device only) ============ */
+var LS_PROF="safar.prof.v1";
+function getProf(){ return lsGet(LS_PROF); }
+function setProf(p){ lsSet(LS_PROF,p); renderProf(); }
+function renderProf(){
+  var el=$("#prof"); if(!el) return;
+  var p=getProf();
+  if(!p || (!p.name && !p.home)){
+    el.innerHTML='<div class="pi">'+IC.user+'</div><div class="pt"><b>अपना नाम और होम स्टेशन सेव करो</b>'+
+      '<span>सिर्फ़ इस डिवाइस पर · कहीं नहीं भेजा जाता</span></div><button class="acc" id="profAdd">सेव</button>';
+    $("#profAdd").onclick=openProfSheet; return;
+  }
+  var home=p.home? (p.home.code+" · "+p.home.name) : "सेट नहीं";
+  el.innerHTML='<div class="pi">'+IC.user+'</div><div class="pt"><b>'+esc(p.name||"नमस्ते")+'</b>'+
+    '<span>होम स्टेशन: '+esc(home)+'</span></div>'+
+    (p.home?'<button class="acc" id="profHome">होम भरो</button>':'')+
+    '<button id="profEdit">बदलो</button>';
+  if($("#profHome")) $("#profHome").onclick=function(){
+    setStation("from",p.home.code,p.home.name); toast("होम स्टेशन From में भर दिया"); };
+  $("#profEdit").onclick=openProfSheet;
+}
+function openProfSheet(){
+  var p=getProf()||{};
+  showSheet('<h3>तुम्हारी प्रोफ़ाइल</h3><div class="sub">सिर्फ़ इस डिवाइस पर सेव होता है. कहीं नहीं भेजा जाता, कोई अकाउंट नहीं.</div>'+
+    '<div class="field" style="margin-top:16px"><div class="box"><div class="lab">Name · नाम</div>'+
+      '<input id="pName" placeholder="जैसे Aman" autocomplete="off" value="'+esc(p.name||"")+'"></div></div>'+
+    '<div class="field" style="margin-top:10px"><div class="box"><div class="lab">Home station · होम स्टेशन</div>'+
+      '<input id="pHome" placeholder="कोड या नाम" autocomplete="off" value="'+(p.home?esc(p.home.name):"")+'"></div></div>'+
+    '<button class="btn acc" id="pSave">सेव करो</button>'+
+    '<button class="btn" id="pDel">हटाओ</button>'+
+    '<div class="src">कुछ भी सर्वर पर नहीं जाता. हटाने पर यहीं से मिट जाता है.</div>');
+  $("#pSave").onclick=function(){
+    var nm=$("#pName").value.trim().slice(0,40), hs=$("#pHome").value.trim(), home=null;
+    if(hs){ var m=searchStations(hs,1); if(m.length) home={code:m[0].c,name:m[0].n}; else { toast("स्टेशन नहीं मिला"); return; } }
+    if(!nm && !home){ toast("नाम या स्टेशन डालो"); return; }
+    setProf({name:nm,home:home}); hideSheet(); toast("सेव हो गया");
+  };
+  $("#pDel").onclick=function(){
+    try{ localStorage.removeItem(LS_PROF); }catch(e){}
+    hideSheet(); renderProf(); toast("हटा दिया");
+  };
+}
+
+/* ============ boot ============ */
+function boot(){
+  var d=new Date(), iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  $("#inDate").value=iso;
+  state.date=iso;
+
+  wireStationField("#inFrom","#acFrom","from");
+  wireStationField("#inTo","#acTo","to");
+
+  $("#btnSwap").onclick=function(){
+    var a=state.from, b=state.to;
+    if(a&&b){ setStation("from",b.code,b.name); setStation("to",a.code,a.name); }
+    else { var iv=$("#inFrom").value, cv=$("#cFrom").textContent; $("#inFrom").value=$("#inTo").value; $("#inTo").value=iv;
+      var f=$("#cFrom").textContent, t=$("#cTo").textContent;
+      $("#cFrom").textContent=t; $("#cTo").textContent=f;
+      $("#cFrom").hidden=!t; $("#cTo").hidden=!f;
+      state.from=state.to; state.to=null;
+    }
+  };
+  $("#btnGo").onclick=searchBetween;
+  $("#inDate").onchange=function(){ state.date=this.value; if(state.results) renderResults(); };
+  $("#btnTrain").onclick=findTrain;
+  $("#inTrain").addEventListener("keydown",function(e){ if(e.key==="Enter") findTrain(); });
+  var sT=null;
+  $("#inStn").addEventListener("input",function(){
+    var v=this.value; clearTimeout(sT); sT=setTimeout(function(){ renderStnSearch(v); },140);
+  });
+  document.querySelectorAll("nav .navin button").forEach(function(b){
+    b.onclick=function(){ showView(b.dataset.v); };
+  });
+  window.addEventListener("scroll",function(){
+    document.querySelectorAll(".ac.show").forEach(function(a){ a.classList.remove("show"); });
+  },true);
+  document.addEventListener("click",function(e){
+    if(Date.now()<quietUntil){ e.preventDefault(); e.stopPropagation(); }
+  },true);
+  $("#scrim").onclick=hideSheet;
+  $("#sheet").addEventListener("click",function(e){ if(e.target.id==="sheet") hideSheet(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") hideSheet(); });
+
+  function onScroll(){ var t=document.querySelector("header.top"); if(t) t.classList.toggle("solid", window.scrollY>26); }
+  window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+  renderLocks(); renderQuick(); renderPopular(); renderProf();
+  /* opens counter: this device (local) + a real total from a free public counter.
+     If the service is unreachable the total is simply not shown. No personal data is sent. */
+  (function(){
+    var n=0, have=false;
+    try{
+      n=(parseInt(localStorage.getItem("safar.opens")||"0",10)||0)+1;
+      localStorage.setItem("safar.opens",String(n)); have=true;
+    }catch(e){}
+    var el=$("#opens"); if(!el) return;
+    function paint(total){
+      var parts=[];
+      if(have) parts.push("इस डिवाइस पर "+(n===1?"पहली बार":n+" बार"));
+      if(total) parts.push("सब मिलाकर "+total+" बार");
+      if(!parts.length){ el.hidden=true; return; }
+      el.innerHTML='<i></i><span>'+parts.join(" · ")+' खोला</span>';
+      el.hidden=false;
+    }
+    paint(0);
+    try{
+      var ctl=window.AbortController? new AbortController() : null;
+      var timer=setTimeout(function(){ if(ctl) try{ctl.abort();}catch(e){} },5000);
+      fetch("https://abacus.jasoncameron.dev/hit/safar-rail-aman/opens",{cache:"no-store",signal:ctl?ctl.signal:undefined})
+        .then(function(r){ clearTimeout(timer); if(!r.ok) throw new Error("counter "+r.status); return r.json(); })
+        .then(function(j){ var v=parseInt(j&&j.value,10); if(v>0) paint(v); })
+        .catch(function(){ clearTimeout(timer); });
+    }catch(e){}
+  })();
+  tickClock(); setInterval(tickClock,20000);
+  loadStations();
+
+  /* shareable link: #HDP-BSB opens that search directly */
+  var m=(location.hash||"").match(/^#([A-Za-z0-9]{2,6})-([A-Za-z0-9]{2,6})$/);
+  if(m){
+    var A=m[1].toUpperCase(), B=m[2].toUpperCase();
+    setStation("from",A,nameOf(A)); setStation("to",B,nameOf(B));
+    setTimeout(searchBetween,80);
+  }
+}
+document.addEventListener("DOMContentLoaded",boot);
+</script>
+</body>
+</html>
